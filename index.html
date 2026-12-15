@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sela &amp; Sola: calçados de couro do Nordeste (projeto demonstrativo)</title>
+<meta name="description" content="Loja fictícia de demonstração: calçados artesanais de couro, com catálogo, filtros, carrinho e checkout simulados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#loja">Pular para a loja</a>
+
+<div class="demo-bar" role="note">
+  <span><strong>Projeto demonstrativo</strong>: loja fictícia. Produtos, preços, frete e pedidos são simulados; nada é vendido aqui.</span>
+</div>
+
+<header class="site-header">
+  <a class="brand" href="#topo" aria-label="Sela e Sola, voltar ao início">
+    <span class="brand-mark" aria-hidden="true">S&amp;S</span>
+    <span class="brand-name">Sela <em>&amp;</em> Sola</span>
+    <span class="brand-sub">couro &amp; ofício · Nordeste</span>
+  </a>
+  <nav class="main-nav" aria-label="Navegação principal">
+    <a href="#loja">Loja</a>
+    <a href="#oficio">O ofício</a>
+    <a href="#tamanhos">Tamanhos</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <button class="cart-button" id="open-cart" type="button" aria-haspopup="dialog" aria-controls="cart-drawer">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+    <span class="cart-button-label">Sacola</span>
+    <span class="cart-count" id="cart-count" aria-label="0 itens na sacola">0</span>
+  </button>
+</header>
+
+<main id="topo">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow reveal">Ateliê fictício · couro atanado · costura à mão</p>
+      <h1 id="hero-title" class="reveal">O couro guarda<br>o <em>caminho</em><br>que você faz.</h1>
+      <p class="hero-lede reveal">Botas, sapatos e sandálias pensados para o chão quente do Nordeste: couro que amacia com o uso, sola que aguenta calçada de pedra e costura que pode ser refeita quando o tempo pedir.</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-dark" href="#loja">Ver os pares da demo</a>
+        <a class="btn btn-ghost" href="#oficio">Como um par nasce</a>
+      </div>
+      <dl class="hero-notes reveal">
+        <div><dt>Material</dt><dd>Couro atanado, curtimento vegetal</dd></div>
+        <div><dt>Construção</dt><dd>Costura aparente, sola substituível</dd></div>
+        <div><dt>Nesta página</dt><dd>Catálogo e compra apenas simulados</dd></div>
+      </dl>
+    </div>
+    <figure class="hero-figure reveal">
+      <img src="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=1200&q=80" alt="Mãos amarrando os cadarços de botas de couro marrom" width="1200" height="1500" fetchpriority="high" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='1100'%3E%3Crect width='100%25' height='100%25' fill='%23e2d2b4'/%3E%3Ctext x='50%25' y='50%25' font-family='Georgia' font-size='34' fill='%236b3a17' text-anchor='middle'%3EFoto ilustrativa%3C/text%3E%3C/svg%3E'">
+      <figcaption>Bota Cariri, cadarço de couro encerado. Foto ilustrativa da demonstração.</figcaption>
+      <span class="hero-stamp" aria-hidden="true">feito à mão<br>· demo ·</span>
+    </figure>
+    <p class="hero-side" aria-hidden="true">sela &amp; sola, couro, linha e tempo</p>
+  </section>
+
+  <div class="stitch-strip" aria-hidden="true"><span>corte</span><span>costura</span><span>forma</span><span>sola</span><span>acabamento</span><span>corte</span><span>costura</span><span>forma</span><span>sola</span><span>acabamento</span></div>
+
+  <section class="shop" id="loja" aria-labelledby="shop-title">
+    <div class="section-head">
+      <p class="eyebrow">Catálogo demonstrativo</p>
+      <h2 id="shop-title">Pares da <em>bancada</em></h2>
+      <p class="section-lede">Dez modelos fictícios para testar a loja de verdade: busque, filtre por categoria e tamanho, ordene pelo preço, escolha a numeração e monte a sacola. Os valores são de demonstração.</p>
+    </div>
+
+    <form class="toolbar" id="filters" aria-label="Buscar e filtrar produtos">
+      <div class="field field-search">
+        <label for="search">Buscar</label>
+        <input type="search" id="search" name="search" placeholder="Ex.: bota, sandália, caramelo" autocomplete="off">
+        <button type="button" class="clear-search" id="clear-search" hidden>Limpar busca</button>
+      </div>
+      <fieldset class="field field-cats">
+        <legend>Categoria</legend>
+        <div class="pill-row" id="category-pills">
+          <button type="button" class="pill is-active" data-category="todas" aria-pressed="true">Todas</button>
+          <button type="button" class="pill" data-category="botas" aria-pressed="false">Botas</button>
+          <button type="button" class="pill" data-category="sapatos" aria-pressed="false">Sapatos</button>
+          <button type="button" class="pill" data-category="sandalias" aria-pressed="false">Sandálias</button>
+          <button type="button" class="pill" data-category="tenis" aria-pressed="false">Tênis de couro</button>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="size-filter">Tamanho</label>
+        <select id="size-filter" name="size">
+          <option value="">Qualquer um</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sort">Ordenar</label>
+        <select id="sort" name="sort">
+          <option value="relevancia">Ordem da bancada</option>
+          <option value="preco-menor">Preço: menor primeiro</option>
+          <option value="preco-maior">Preço: maior primeiro</option>
+          <option value="nome">Nome, de A a Z</option>
+        </select>
+      </div>
+    </form>
+
+    <p class="results-line" id="results-line" role="status" aria-live="polite"></p>
+    <div class="product-grid" id="product-grid"></div>
+
+    <div class="empty-state" id="empty-state" hidden>
+      <h3>Nenhum par combina com esse filtro</h3>
+      <p>Tente outra palavra, libere o tamanho ou volte para todas as categorias.</p>
+      <button type="button" class="btn btn-dark" id="clear-filters">Limpar filtros</button>
+    </div>
+    <noscript><p class="noscript-note">Esta demonstração usa JavaScript para montar o catálogo, a sacola e o checkout simulado. Ative o JavaScript para testar a loja.</p></noscript>
+  </section>
+
+  <section class="craft" id="oficio" aria-labelledby="craft-title">
+    <figure class="craft-figure">
+      <img src="https://images.unsplash.com/photo-1473188588951-666fce8e7c68?auto=format&fit=crop&w=1100&q=80" alt="Bolsa de couro marrom com fivelas, apoiada sobre pedra" width="1100" height="825" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='1100'%3E%3Crect width='100%25' height='100%25' fill='%23e2d2b4'/%3E%3Ctext x='50%25' y='50%25' font-family='Georgia' font-size='34' fill='%236b3a17' text-anchor='middle'%3EFoto ilustrativa%3C/text%3E%3C/svg%3E'">
+      <figcaption>Couro atanado ganha brilho onde a mão passa. Foto ilustrativa.</figcaption>
+    </figure>
+    <div class="craft-copy">
+      <p class="eyebrow">O ofício</p>
+      <h2 id="craft-title">Um par de cada vez,<br>sem pressa de <em>linha de montagem</em></h2>
+      <p>Na história inventada desta loja, cada par começa numa manta de couro escolhida a dedo: procura-se a parte firme para o cabedal e a parte macia para onde o pé dobra. Depois vem o corte, a costura com linha encerada e o descanso na forma, para o calçado já sair com o desenho do pé.</p>
+      <ol class="craft-steps">
+        <li><span class="step-num">01</span><div><h3>Corte na manta</h3><p>O molde é riscado à mão e cada peça sai do trecho certo do couro, respeitando a fibra.</p></div></li>
+        <li><span class="step-num">02</span><div><h3>Costura aparente</h3><p>Ponto visível de propósito: se um dia precisar, qualquer sapateiro refaz a costura sem abrir o par inteiro.</p></div></li>
+        <li><span class="step-num">03</span><div><h3>Sola que se troca</h3><p>A sola é costurada, não só colada. Gastou a borracha, troca-se a sola e o cabedal segue viagem.</p></div></li>
+      </ol>
+      <p class="craft-note">Texto de demonstração: nenhum ateliê real está por trás desta página.</p>
+    </div>
+  </section>
+
+  <section class="guide" id="tamanhos" aria-labelledby="guide-title">
+    <div class="section-head">
+      <p class="eyebrow">Antes de calçar</p>
+      <h2 id="guide-title">Tamanho certo, <em>couro bem cuidado</em></h2>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-table-wrap">
+        <h3>Medida do pé (demonstrativa)</h3>
+        <table class="size-table">
+          <caption class="visually-hidden">Tabela demonstrativa de tamanhos e medidas do pé em centímetros</caption>
+          <thead><tr><th scope="col">Tamanho</th><th scope="col">Pé (cm)</th><th scope="col">Tamanho</th><th scope="col">Pé (cm)</th></tr></thead>
+          <tbody>
+            <tr><td>34</td><td>22,4</td><td>40</td><td>26,4</td></tr>
+            <tr><td>35</td><td>23,0</td><td>41</td><td>27,0</td></tr>
+            <tr><td>36</td><td>23,7</td><td>42</td><td>27,7</td></tr>
+            <tr><td>37</td><td>24,4</td><td>43</td><td>28,4</td></tr>
+            <tr><td>38</td><td>25,0</td><td>44</td><td>29,0</td></tr>
+            <tr><td>39</td><td>25,7</td><td>45</td><td>29,7</td></tr>
+          </tbody>
+        </table>
+        <p class="guide-hint">Meça o pé no fim do dia, apoiado no chão, do calcanhar à ponta do dedo maior. Entre dois tamanhos, a sandália pede o menor; a bota, o maior.</p>
+      </div>
+      <div class="guide-care">
+        <h3>Cuidados que funcionam</h3>
+        <ul>
+          <li><strong>Descanso entre usos.</strong> Couro precisa de um dia para secar por dentro. Alterne os pares quando puder.</li>
+          <li><strong>Pano seco, depois cera.</strong> Tire a poeira com pano macio e passe cera neutra fina, sem encharcar as costuras.</li>
+          <li><strong>Chuva pegou?</strong> Encha com papel, deixe secar à sombra e longe de calor direto. Nada de secador.</li>
+          <li><strong>Guardado com forma.</strong> Um suporte ou papel amassado mantém o bico no lugar durante o descanso.</li>
+        </ul>
+        <figure class="guide-figure">
+          <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=80" alt="Carteira de couro marrom sobre fundo escuro" width="900" height="675" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='1100'%3E%3Crect width='100%25' height='100%25' fill='%23e2d2b4'/%3E%3Ctext x='50%25' y='50%25' font-family='Georgia' font-size='34' fill='%236b3a17' text-anchor='middle'%3EFoto ilustrativa%3C/text%3E%3C/svg%3E'">
+          <figcaption>O mesmo couro, outro objeto: a pátina aparece com o uso.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="duvidas" aria-labelledby="faq-title">
+    <div class="section-head">
+      <p class="eyebrow">Dúvidas da demonstração</p>
+      <h2 id="faq-title">O que acontece <em>aqui dentro</em></h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Posso comprar de verdade nesta página?</summary>
+        <p>Não. A Sela &amp; Sola é uma loja fictícia criada para demonstrar como um e-commerce funciona: catálogo, filtros, sacola, cálculo de frete e checkout são simulados no seu navegador. Nenhum pedido é enviado e nenhum pagamento é cobrado.</p>
+      </details>
+      <details>
+        <summary>Como o frete simulado é calculado?</summary>
+        <p>Ao informar um CEP na sacola, a página estima um valor fictício a partir do primeiro dígito do CEP, que indica a região do país. É uma simulação para mostrar a experiência de compra, sem consulta a transportadora alguma.</p>
+      </details>
+      <details>
+        <summary>Os dados que eu digitar no checkout vão para onde?</summary>
+        <p>Para lugar nenhum. O formulário de checkout é apenas uma encenação: os dados ficam na página, são usados para montar a tela de confirmação e somem ao recarregar. A sacola, sim, fica guardada no seu navegador para você continuar o teste depois.</p>
+      </details>
+      <details>
+        <summary>E se o tamanho não servir?</summary>
+        <p>Numa loja real, este seria o espaço da política de troca. Aqui fica o lembrete: confira a tabela de medidas acima antes de fechar o pedido simulado, do mesmo jeito que faria numa compra de verdade.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-brand">
+    <p class="brand-name">Sela <em>&amp;</em> Sola</p>
+    <p>Loja fictícia de calçados artesanais de couro, criada como projeto demonstrativo. Marca, produtos, preços e prazos são inventados para fins de apresentação.</p>
+  </div>
+  <nav class="footer-nav" aria-label="Links do rodapé">
+    <a href="#loja">Loja</a>
+    <a href="#oficio">O ofício</a>
+    <a href="#tamanhos">Tamanhos</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a href="#topo">Voltar ao topo</a>
+  </nav>
+  <div class="footer-col">
+    <h3>Atendimento (demo)</h3>
+    <p>Rua Exemplo, 789, Centro, Recife, PE</p>
+    <p>WhatsApp fictício: (81) 90000-0000</p>
+    <p>E-mail fictício: contato@exemplo.com.br</p>
+    <p>Seg a sex, 9h às 18h</p>
+  </div>
+  <div class="footer-col">
+    <h3>Compra simulada</h3>
+    <p>Pix, cartão e boleto encenados</p>
+    <p>Frete grátis simulado acima de R$ 499</p>
+    <p>Cupom de teste: BANCADA10</p>
+    <p><a href="#duvidas">Trocas e dúvidas da demo</a></p>
+  </div>
+  <p class="footer-note">Fotos ilustrativas do Unsplash. Nenhuma venda, cobrança ou envio acontece nesta página.</p>
+</footer>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<section class="product-modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <button type="button" class="icon-close" id="close-modal" aria-label="Fechar detalhes do produto">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <div class="modal-media">
+    <img id="modal-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='1100'%3E%3Crect width='100%25' height='100%25' fill='%23e2d2b4'/%3E%3C/svg%3E" alt="Foto do produto selecionado" width="900" height="1100">
+    <span class="demo-tag">preço demo</span>
+  </div>
+  <div class="modal-body">
+    <p class="eyebrow" id="modal-category"></p>
+    <h2 id="modal-title"></h2>
+    <p class="modal-price" id="modal-price"></p>
+    <p class="modal-desc" id="modal-desc"></p>
+    <dl class="modal-specs">
+      <div><dt>Couro</dt><dd id="modal-leather"></dd></div>
+      <div><dt>Sola</dt><dd id="modal-sole"></dd></div>
+      <div><dt>Cor</dt><dd id="modal-color"></dd></div>
+    </dl>
+    <fieldset class="size-field">
+      <legend>Escolha o tamanho <span class="required-hint">(obrigatório)</span></legend>
+      <div class="size-row" id="modal-sizes" role="group" aria-label="Tamanhos disponíveis"></div>
+      <p class="field-error" id="size-error" role="alert" hidden>Escolha um tamanho para colocar o par na sacola.</p>
+    </fieldset>
+    <div class="modal-actions">
+      <div class="qty-stepper">
+        <span id="qty-label">Quantidade</span>
+        <div class="stepper" role="group" aria-labelledby="qty-label">
+          <button type="button" id="qty-minus" aria-label="Diminuir quantidade">−</button>
+          <output id="qty-value" aria-live="polite">1</output>
+          <button type="button" id="qty-plus" aria-label="Aumentar quantidade">+</button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-dark btn-add" id="add-to-cart">Colocar na sacola</button>
+    </div>
+    <p class="modal-note">Produto fictício. Ao adicionar, você testa a sacola e o checkout simulados.</p>
+  </div>
+</section>
+
+<aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+  <div class="cart-head">
+    <h2 id="cart-title">Sua sacola</h2>
+    <button type="button" class="icon-close" id="close-cart" aria-label="Fechar sacola">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-empty" id="cart-empty">
+    <p>A sacola está vazia por enquanto.</p>
+    <p class="cart-empty-hint">Escolha um par no catálogo, marque o tamanho e ele aparece aqui.</p>
+    <button type="button" class="btn btn-ghost" id="cart-go-shop">Voltar ao catálogo</button>
+  </div>
+  <div class="cart-foot" id="cart-foot" hidden>
+    <form class="cep-form" id="cep-form">
+      <label for="cep">CEP para simular o frete</label>
+      <div class="cep-row">
+        <input type="text" id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" aria-describedby="cep-feedback">
+        <button type="submit" class="btn btn-ghost btn-small">Calcular</button>
+      </div>
+      <p class="cep-feedback" id="cep-feedback" role="status" aria-live="polite"></p>
+    </form>
+    <div class="freight-progress"><p id="freight-progress-text"></p><div class="progress-track"><span id="freight-progress-bar"></span></div></div>
+    <form class="coupon-form" id="coupon-form">
+      <label for="coupon">Cupom da demonstração</label>
+      <div class="cep-row"><input type="text" id="coupon" placeholder="Tente BANCADA10" autocomplete="off"><button type="submit" class="btn btn-ghost btn-small">Aplicar</button></div>
+      <p class="cep-feedback" id="coupon-feedback" role="status" aria-live="polite"></p>
+    </form>
+    <dl class="cart-totals">
+      <div><dt>Subtotal (demo)</dt><dd id="cart-subtotal">R$ 0,00</dd></div>
+      <div id="cart-discount-line" hidden><dt>Desconto do cupom (demo)</dt><dd id="cart-discount">R$ 0,00</dd></div>
+      <div><dt>Frete simulado</dt><dd id="cart-shipping">a calcular</dd></div>
+      <div class="cart-total-line"><dt>Total simulado</dt><dd id="cart-total">R$ 0,00</dd></div>
+    </dl>
+    <button type="button" class="btn btn-dark btn-checkout" id="open-checkout">Ir para o checkout simulado</button>
+    <p class="cart-note">Nenhum valor é cobrado. É só a encenação completa da compra.</p>
+  </div>
+</aside>
+
+<section class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
+  <button type="button" class="icon-close" id="close-checkout" aria-label="Fechar checkout">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <div id="checkout-step-form">
+    <p class="eyebrow">Checkout simulado</p>
+    <h2 id="checkout-title">Quase lá, <em>só na encenação</em></h2>
+    <p class="checkout-lede">Preencha como faria numa loja de verdade. Nada sai desta página: sem envio, sem cobrança, sem cadastro.</p>
+    <form id="checkout-form" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="ck-name">Nome completo</label>
+          <input type="text" id="ck-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="ck-email">E-mail</label>
+          <input type="email" id="ck-email" name="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+        </div>
+        <div class="field field-wide">
+          <label for="ck-address">Endereço de entrega</label>
+          <input type="text" id="ck-address" name="address" autocomplete="street-address" placeholder="Rua, número, bairro" required>
+        </div>
+        <div class="field">
+          <label for="ck-city">Cidade</label>
+          <input type="text" id="ck-city" name="city" autocomplete="address-level2" required>
+        </div>
+        <div class="field">
+          <label for="ck-uf">UF</label>
+          <select id="ck-uf" name="uf" autocomplete="address-level1" required>
+            <option value="">Escolha</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ck-cep">CEP de entrega</label>
+          <input type="text" id="ck-cep" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required>
+        </div>
+      </div>
+      <fieldset class="pay-field">
+        <legend>Pagamento (simulado)</legend>
+        <label class="pay-option"><input type="radio" name="payment" value="Pix (simulado)" checked> <span><strong>Pix</strong>, confirmação encenada na hora</span></label>
+        <label class="pay-option"><input type="radio" name="payment" value="Cartão (simulado)"> <span><strong>Cartão</strong>, sem digitar número algum</span></label>
+        <label class="pay-option"><input type="radio" name="payment" value="Boleto (simulado)"> <span><strong>Boleto</strong>, vencimento fictício</span></label>
+      </fieldset>
+      <div class="checkout-summary" id="checkout-summary"></div>
+      <p class="field-error" id="checkout-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-dark btn-checkout">Confirmar pedido simulado</button>
+    </form>
+  </div>
+  <div id="checkout-step-done" hidden>
+    <span class="done-seal" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+    </span>
+    <h2>Pedido simulado <em>confirmado</em></h2>
+    <p class="done-text" id="done-text"></p>
+    <dl class="done-details" id="done-details"></dl>
+    <p class="done-note">Isto foi uma demonstração: nenhum pedido real foi criado, nenhum e-mail será enviado e nada será entregue. A sacola foi esvaziada para o próximo teste.</p>
+    <button type="button" class="btn btn-dark" id="done-close">Voltar à loja</button>
+  </div>
+</section>
+
+<p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+<p style="margin:0;padding:14px 20px;text-align:center;font:500 13px/1.5 system-ui,sans-serif;opacity:.75">Projeto demonstrativo da DT Company, que atende empresas em todo o Brasil.</p>
+</body>
+</html>
